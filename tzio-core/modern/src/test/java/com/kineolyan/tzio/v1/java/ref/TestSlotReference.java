@@ -9,9 +9,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * @author ActiveViam
- */
 class TestSlotReference {
 
 	private Node node;

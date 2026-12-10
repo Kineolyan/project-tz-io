@@ -90,6 +90,15 @@ jobs:
       - checkout
 
       - run:
+          # checkout rewrites https://github.com URLs to SSH, and the libssh2 of
+          # cargo 1.26 can no longer exchange keys with GitHub: fetch over HTTPS.
+          name: Drop SSH rewrites of GitHub URLs
+          command: |
+            (git config --global --get-regexp '^url\..*\.insteadof$' || true) | while read -r key _; do
+              git config --global --remove-section "${key%.insteadof}"
+            done
+
+      - run:
           command: cargo test
           working_directory: ~/repo/java-reader
 
